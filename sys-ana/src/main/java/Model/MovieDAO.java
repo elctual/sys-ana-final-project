@@ -211,9 +211,10 @@ public class MovieDAO {
 
     // if success returns true
     public boolean deleteMovie(int id) {
-        String sql = "DELETE FROM movies WHERE MovieID="+id+";";
+        String sql = "DELETE FROM Movies WHERE MovieID = ?";
         try(Connection conn = DatabaseManager.getInstance().getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
             int affectedRows = pstmt.executeUpdate();
         return affectedRows > 0; 
         }catch(SQLException e){
