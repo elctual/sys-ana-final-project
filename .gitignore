@@ -1,2 +1,17 @@
-/sys-ana/nbproject/
+# Build output
 /sys-ana/target/
+*.class
+
+# IDE files
+/sys-ana/nbproject/
+/sys-ana/nbactions.xml
+.idea/
+*.iml
+.vscode/
+
+# Local database credentials (copy db.properties.example)
+db.properties
+
+# OS files
+.DS_Store
+Thumbs.db
