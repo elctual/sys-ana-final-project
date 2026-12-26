@@ -88,14 +88,3 @@ INSERT INTO Watchlist (UserId, MovieId, AddedDate) VALUES
 (4, 1, CURRENT_DATE),
 (4, 8, CURRENT_DATE),
 (5, 3, CURRENT_DATE);
-
-#moviecritics tests
-SELECT * FROM movies;
-SELECT * FROM person;
-SELECT * FROM user;
-DROP TABLE movies;
-DROP TABLE person;
-DROP TABLE user;
-DESCRIBE Watchlist;
-SELECT * FROM Watchlist;
-SELECT * FROM Watchlist w JOIN Movies m ON w.MovieId = m.MovieID WHERE w.UserId = 3;

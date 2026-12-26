@@ -11,6 +11,7 @@ package Model;
 public class MovieFilter {
 
     private String genre;
+    private String keyword; // matches the title or the director
     private String directorName;
     private int releaseYear;
     private String language;
@@ -32,6 +33,14 @@ public String getGenre() {
 
     public void setGenre(String genre) {
         this.genre = genre;
+    }
+
+    public String getKeyword() {
+        return keyword;
+    }
+
+    public void setKeyword(String keyword) {
+        this.keyword = keyword;
     }
 
     public String getDirectorName() {
@@ -69,6 +78,7 @@ public String getGenre() {
     public String toString() {
         return "MovieFilter{" +
                 "genre='" + genre + '\'' +
+                ", keyword='" + keyword + '\'' +
                 ", directorName='" + directorName + '\'' +
                 ", releaseYear=" + releaseYear +
                 ", language='" + language + '\'' +

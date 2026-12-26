@@ -63,10 +63,10 @@ public class MovieController {
         return movieDAO.deleteComment(movieId);
     }
 
-    public List<Movie> searchMovies(String directorKeyword, String genre, int year) {
+    public List<Movie> searchMovies(String keyword, String genre, int year) {
         MovieFilter filter = new MovieFilter();
-        if (directorKeyword != null && !directorKeyword.isEmpty()) {
-            filter.setDirectorName(directorKeyword);
+        if (keyword != null && !keyword.isEmpty()) {
+            filter.setKeyword(keyword);
         }
         if (genre != null && !genre.equals("All")) {
             filter.setGenre(genre);

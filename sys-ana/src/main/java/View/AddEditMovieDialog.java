@@ -136,6 +136,10 @@ public class AddEditMovieDialog extends JDialog {
 
             int year = (int) spnYear.getValue();
             LocalDate releaseDate = LocalDate.of(year, 1, 1);
+            // the form only edits the year, so keep the full date if the year did not change
+            if (existing != null && existing.getReleaseDate() != null && existing.getReleaseDate().getYear() == year) {
+                releaseDate = existing.getReleaseDate();
+            }
 
             Person director = ((PersonItem) cmbDirector.getSelectedItem()).person;
             Person lead     = ((PersonItem) cmbLeadActor.getSelectedItem()).person;

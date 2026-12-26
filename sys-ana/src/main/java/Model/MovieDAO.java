@@ -146,8 +146,8 @@ public class MovieDAO {
     //returns true if success
     public boolean addMovie(Movie m) {
 
-        String sql = "INSERT INTO Movies (MovieID, Title, ReleaseDate, Language, CountryOfOrigin, Genre, DirectorId, IsWatched, LeadingActorId, SupportingActorId, Rating, About) "
-                   + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO Movies (MovieID, Title, ReleaseDate, Language, CountryOfOrigin, Genre, DirectorId, IsWatched, LeadingActorId, SupportingActorId, Rating, About, Poster, ParentalRestriction) "
+                   + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection conn = DatabaseManager.getInstance().getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -167,6 +167,8 @@ public class MovieDAO {
             pstmt.setInt(10, m.getSupportingActor().getPersonId());
             pstmt.setInt(11, m.getRating());
             pstmt.setString(12, m.getAbout());
+            pstmt.setString(13, m.getPoster());
+            pstmt.setBoolean(14, m.isParentalRestriction());
 
             int affectedRows = pstmt.executeUpdate();
             return affectedRows > 0; 
@@ -182,7 +184,7 @@ public class MovieDAO {
     public boolean updateMovie(Movie m) {
         String sql = "UPDATE Movies SET Title = ?, ReleaseDate = ?, Language = ?, CountryOfOrigin = ?, "
                    + "Genre = ?, DirectorId = ?, IsWatched = ?, LeadingActorId = ?, "
-                   + "SupportingActorId = ?, Rating = ?, About = ? "
+                   + "SupportingActorId = ?, Rating = ?, About = ?, Poster = ?, ParentalRestriction = ? "
                    + "WHERE MovieID = ?"; 
         try (Connection conn = DatabaseManager.getInstance().getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -199,7 +201,10 @@ public class MovieDAO {
             pstmt.setInt(10, m.getRating());
             pstmt.setString(11, m.getAbout());
 
-            pstmt.setInt(12, m.getMovieID());
+            pstmt.setString(12, m.getPoster());
+            pstmt.setBoolean(13, m.isParentalRestriction());
+
+            pstmt.setInt(14, m.getMovieID());
 
             int affectedRows = pstmt.executeUpdate();
             return affectedRows > 0; 
@@ -243,6 +248,12 @@ public class MovieDAO {
         if (filter.getGenre() != null && !filter.getGenre().isEmpty()) {
             sql.append("AND m.Genre = ? ");
             params.add(filter.getGenre());
+        }
+
+        if (filter.getKeyword() != null && !filter.getKeyword().isEmpty()) {
+            sql.append("AND (m.Title LIKE ? OR CONCAT(d.FirstName, ' ', d.LastName) LIKE ?) ");
+            params.add("%" + filter.getKeyword() + "%");
+            params.add("%" + filter.getKeyword() + "%");
         }
 
         if (filter.getDirectorName() != null && !filter.getDirectorName().isEmpty()) {

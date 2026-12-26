@@ -143,9 +143,7 @@ public class Type2MainFrame extends javax.swing.JFrame {
         });
 
         btnMyWatchlist.addActionListener(e -> {
-            System.out.println("Current user ID: " + currentUser.getUserId()); // bunu ekle
             List<Movie> wl = watchlistController.getWatchlist(currentUser.getUserId());
-            System.out.println("Watchlist size: " + wl.size()); // bunu ekle
             WatchlistDialog dlg = new WatchlistDialog(this, true, wl, watchlistController, currentUser.getUserId());
             dlg.setVisible(true);
         });
