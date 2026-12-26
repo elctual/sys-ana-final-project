@@ -18,9 +18,9 @@ Built by **Elif Andibay** and **Arda Turgut** as the final project of *SE 2232 S
 | Mark movies as parentally restricted | Mark movies as watched or unwatched |
 | Create, edit and delete family accounts, reset passwords | Rate movies (0–10) and leave comments |
 | Remove comments | Keep a personal watchlist |
-| See family analytics: most-watched movies, average ratings, watch progress per user | Track progress and see the family's ratings |
+| See family analytics: watched movies, ratings, watchlist size per user | Track progress and see the family's ratings |
 
-Both roles can search by keyword, filter by year and genre, and open a detail view for each movie (director, leading and supporting actors, description).
+Both roles can search by title or director, filter by year and genre, and open a detail view for each movie (director, leading and supporting actors, description).
 
 <p align="center">
   <img src="docs/screenshots/child-main-window.png" alt="Child view: restricted titles are hidden" width="49%">
@@ -95,7 +95,7 @@ The [`docs`](docs) folder holds the analysis work behind the code:
 
 ## Tests
 
-`DatabaseManagerTest` (JUnit 5) checks the Singleton and the connection lifecycle. The connection tests run against a local MySQL and are skipped when none is configured:
+`DatabaseManagerTest` (JUnit 5) checks the Singleton and the connection lifecycle, and `MovieDAOTest` checks that parental restrictions are saved and that search matches titles and directors. The database tests run against a local MySQL and are skipped when none is configured:
 
 ```bash
 cd sys-ana
@@ -105,6 +105,7 @@ mvn test
 ## Known limitations
 
 - Passwords are stored in plain text in the sample schema; a real deployment would hash them (for example with bcrypt).
+- Ratings, comments and the watched flag are shared by the whole family rather than stored per user.
 - Posters are stored as a path or URL string; the UI does not render images yet.
 
 ## Tech stack
